@@ -46,3 +46,8 @@
   .no-print { display: none !important; }
   .print-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
 }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+html, body { overflow-x: clip; }

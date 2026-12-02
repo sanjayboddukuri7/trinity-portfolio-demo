@@ -61,8 +61,8 @@ export const PEOPLE: Person[] = [
     email: 'arjun@example.com',
     availability: 'Open to freelance projects',
     theme: {
-      bg: '#0B1020', text: '#E6EAF2', muted: '#8B93A7', accent: '#22D3EE', accentText: '#04121A', card: '#111830', line: '#1F2944', soft: '#151D38',
-      display: '"Space Grotesk", Inter, sans-serif', dark: true, avatar: ['#22D3EE', '#6366F1'],
+      bg: '#0A0A0B', text: '#ECECEA', muted: '#8A8A86', accent: '#F5A524', accentText: '#120C02', card: '#111113', line: '#222225', soft: '#17171A',
+      display: '"Inter Tight", Inter, sans-serif', dark: true, avatar: ['#F5A524', '#E5484D'],
     },
     intro: 'I design and build web apps that load fast, scale well and are a joy to use, from the database to the last button.',
     about: [
@@ -147,8 +147,8 @@ export const PEOPLE: Person[] = [
     email: 'meera@example.com',
     availability: 'Booking projects for next month',
     theme: {
-      bg: '#FFF7F2', text: '#1F1430', muted: '#6E6383', accent: '#FF5A5F', accentText: '#FFFFFF', card: '#FFFFFF', line: '#F1E2DA', soft: '#FFEDE5',
-      display: '"Fraunces", Georgia, serif', dark: false, avatar: ['#FF5A5F', '#FDBA74'],
+      bg: '#F2EDE4', text: '#171412', muted: '#6B645C', accent: '#D9472B', accentText: '#FFFFFF', card: '#FBF8F3', line: '#DED6C8', soft: '#E9E2D6',
+      display: '"Instrument Serif", Georgia, serif', dark: false, avatar: ['#D9472B', '#171412'],
     },
     intro: 'I design apps, websites and brands that feel simple, look memorable and help businesses grow.',
     about: [
@@ -240,8 +240,8 @@ export const PEOPLE: Person[] = [
     email: 'rahul@example.com',
     availability: 'Available from June 2027',
     theme: {
-      bg: '#F5F8FF', text: '#0F172A', muted: '#5B6478', accent: '#2563EB', accentText: '#FFFFFF', card: '#FFFFFF', line: '#E1E7F5', soft: '#EAF0FF',
-      display: '"Space Grotesk", Inter, sans-serif', dark: false, avatar: ['#2563EB', '#22C55E'],
+      bg: '#FAFAF6', text: '#111111', muted: '#5E5E58', accent: '#2F55E4', accentText: '#FFFFFF', card: '#FFFFFF', line: '#E4E3DA', soft: '#F0EFE7',
+      display: '"Space Grotesk", Inter, sans-serif', dark: false, avatar: ['#2F55E4', '#FFD84D'],
     },
     intro: 'Final-year computer science student who loves building useful apps, solving DSA problems and winning hackathons with friends.',
     about: [
@@ -330,8 +330,8 @@ export const PEOPLE: Person[] = [
     email: 'lakshmi@example.com',
     availability: 'Taking 2 new clients this quarter',
     theme: {
-      bg: '#F7F4EE', text: '#1E2A3A', muted: '#66707D', accent: '#1E3A5F', accentText: '#FFFFFF', card: '#FFFFFF', line: '#E4DED2', soft: '#EFE9DE',
-      display: '"Playfair Display", Georgia, serif', dark: false, avatar: ['#1E3A5F', '#C9973B'],
+      bg: '#F6F1E8', text: '#14202F', muted: '#5F6773', accent: '#14324F', accentText: '#F6F1E8', card: '#FFFDF8', line: '#E2DACB', soft: '#EDE5D6',
+      display: '"DM Serif Display", Georgia, serif', dark: false, avatar: ['#14324F', '#B8924A'],
     },
     intro: 'I help local businesses and D2C brands get more customers from Google, Instagram and WhatsApp, with campaigns that pay for themselves.',
     about: [
