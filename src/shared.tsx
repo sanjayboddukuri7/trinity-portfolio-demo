@@ -6,7 +6,7 @@ import type { Person, Social } from './people';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Personal Portfolio')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Portfolio (Prototype) and would like my own portfolio website.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Portfolio (Prototype) and would like my own portfolio website.`)}`;
 
 /* ---------- routing: "#/developer/project/payflow" -> ["developer", "project", "payflow"] ---------- */
 

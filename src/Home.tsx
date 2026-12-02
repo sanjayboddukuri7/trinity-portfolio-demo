@@ -15,7 +15,7 @@ const TRINITY_THEME: Person['theme'] = {
 export function Home() {
   useTheme(TRINITY_THEME);
   useEffect(() => {
-    document.title = 'Trinity Portfolio (Prototype) — personal portfolio websites by Trinity Tech';
+    document.title = 'Portfolio (Prototype) — personal portfolio websites by Trinity Tech';
   }, []);
 
   return (
@@ -162,7 +162,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Portfolio (Prototype)</b> is a prototype by Trinity Tech. People and projects are made up.</p>
+          <p><b className="text-white">Portfolio (Prototype)</b> is a prototype by Trinity Tech. People and projects are made up.</p>
           <TrinityCredit />
         </div>
       </footer>

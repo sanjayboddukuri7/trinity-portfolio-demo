@@ -1,4 +1,4 @@
-# Trinity Portfolio (Prototype)
+# Portfolio (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what a personal portfolio website is** and shows **4 sample portfolios**.
 

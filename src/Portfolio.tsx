@@ -60,7 +60,7 @@ function Nav({ person, home = true }: { person: Person; home?: boolean }) {
 
 export function Portfolio({ person }: { person: Person }) {
   useEffect(() => {
-    document.title = `${person.name} · ${person.role} — Trinity Portfolio (Prototype)`;
+    document.title = `${person.name} · ${person.role} — Portfolio (Prototype)`;
   }, [person]);
   return (
     <Frame person={person}>
@@ -359,7 +359,7 @@ function Footer({ person, next }: { person: Person; next?: Person }) {
         <div className="max-w-xl">
           <div className="font-display text-xl font-bold">{person.name}</div>
           <p className="mt-2 text-sm text-muted">
-            A sample {person.kind.toLowerCase()} from <a href="#/" className="font-semibold text-fg underline underline-offset-2">Trinity Portfolio (Prototype)</a> by{' '}
+            A sample {person.kind.toLowerCase()} from <a href="#/" className="font-semibold text-fg underline underline-offset-2">Portfolio (Prototype)</a> by{' '}
             <a href={TRINITY_URL} target="_blank" rel="noreferrer" className="font-semibold text-fg underline underline-offset-2">Trinity Tech</a>. {person.name}, the employers, projects, numbers and certificates are made up. The avatar and project covers are illustrations.
           </p>
         </div>
@@ -382,7 +382,7 @@ export function ProjectPage({ person, project }: { person: Person; project: Proj
   const i = person.projects.indexOf(project);
   const next = person.projects[(i + 1) % person.projects.length];
   useEffect(() => {
-    document.title = `${project.title} · ${person.name} — Trinity Portfolio (Prototype)`;
+    document.title = `${project.title} · ${person.name} — Portfolio (Prototype)`;
   }, [person, project]);
   return (
     <Frame person={person}>
@@ -497,7 +497,7 @@ export function ResumePage({ person }: { person: Person }) {
             <ul className="mt-2 space-y-1">{person.certificates.map(c => <li key={c.title}>{c.title} <span className="text-black/60">({c.issuer}, {c.year})</span></li>)}</ul>
           </div>
         </section>
-        <p className="mt-8 pt-4 border-t border-black/10 text-[11px] text-black/45">Sample resume of a made-up person, from Trinity Portfolio (Prototype) by Trinity Tech.</p>
+        <p className="mt-8 pt-4 border-t border-black/10 text-[11px] text-black/45">Sample resume of a made-up person, from Portfolio (Prototype) by Trinity Tech.</p>
       </main>
     </>
   );
