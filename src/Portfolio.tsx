@@ -82,7 +82,7 @@ function Footer({ person, next }: { person: Person; next?: Person }) {
         <div className="max-w-xl">
           <div className="font-display text-xl font-bold">{person.name}</div>
           <p className="mt-2 text-sm text-muted">
-            A sample {person.kind.toLowerCase()} from <a href="#/" className="font-semibold text-fg underline underline-offset-2">Portfolio (Prototype)</a> by{' '}
+            A sample {person.kind.toLowerCase()} from <a href="#/all" className="font-semibold text-fg underline underline-offset-2">Portfolio (Prototype)</a> by{' '}
             <a href={TRINITY_URL} target="_blank" rel="noreferrer" className="font-semibold text-fg underline underline-offset-2">Trinity Tech</a>. {person.name}, the employers, projects, numbers and certificates are made up. The avatar and project covers are illustrations.
           </p>
         </div>
