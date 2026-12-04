@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { PEOPLE, type Person, type Project } from './people';
 import { ProjectArt } from './ProjectArt';
+import { Reveal } from './trinity/kit';
 import { Developer } from './designs/Developer';
 import { Designer } from './designs/Designer';
 import { Student } from './designs/Student';
@@ -115,29 +116,38 @@ export function ProjectPage({ person, project }: { person: Person; project: Proj
         <div className="mt-6 flex flex-wrap gap-1.5">{project.tags.map(t => <span key={t} className="chip">{t}</span>)}<span className="chip">{project.year}</span></div>
         <h1 className="mt-4 font-display text-4xl sm:text-6xl font-bold tracking-tight">{project.title}</h1>
         <p className="mt-3 text-xl text-muted max-w-2xl">{project.tagline}</p>
-        <ProjectArt kind={project.art} colors={project.colors} title={project.title} className="mt-10 h-72 sm:h-[420px] rounded-3xl" />
-        <div className="mt-12 grid lg:grid-cols-[1fr_320px] gap-12">
-          <div className="space-y-10">
-            <section>
-              <h2 className="font-display text-2xl font-bold">The problem</h2>
-              <p className="mt-3 text-lg text-muted leading-relaxed">{project.problem}</p>
-            </section>
-            <section>
-              <h2 className="font-display text-2xl font-bold">What I did</h2>
-              <p className="mt-3 text-lg text-muted leading-relaxed">{project.solution}</p>
-            </section>
-            <section>
-              <h2 className="font-display text-2xl font-bold">Results</h2>
-              <ul className="mt-4 grid sm:grid-cols-2 gap-3">
-                {project.outcomes.map(o => (
-                  <li key={o} className="rounded-2xl border border-line bg-card p-4 flex gap-3"><Check className="w-5 h-5 text-accent shrink-0 mt-0.5" /><span>{o}</span></li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-muted">Sample results for a made-up project.</p>
-            </section>
+        <Reveal kind="clip" className="mt-10"><ProjectArt kind={project.art} colors={project.colors} title={project.title} className="h-72 sm:h-[460px] rounded-3xl" /></Reveal>
+        <div className="mt-14 grid lg:grid-cols-[1fr_320px] gap-12 items-start">
+          <div className="space-y-14">
+            {([['The problem', project.problem], ['What I did', project.solution]] as const).map(([h, t], k) => (
+              <Reveal key={h}>
+                <section className="grid sm:grid-cols-[5rem_1fr] gap-2 sm:gap-6">
+                  <span className="font-display text-5xl font-bold text-transparent [-webkit-text-stroke:1.5px_var(--accent)] leading-none">{String(k + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold">{h}</h2>
+                    <p className="mt-3 text-lg text-muted leading-relaxed">{t}</p>
+                  </div>
+                </section>
+              </Reveal>
+            ))}
+            <Reveal>
+              <section className="grid sm:grid-cols-[5rem_1fr] gap-2 sm:gap-6">
+                <span className="font-display text-5xl font-bold text-transparent [-webkit-text-stroke:1.5px_var(--accent)] leading-none">03</span>
+                <div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold">Results</h2>
+                  <ul className="mt-5 grid sm:grid-cols-2 gap-3">
+                    {project.outcomes.map((o, k) => (
+                      <li key={o} className={`rounded-2xl p-5 flex gap-3 ${k === 0 ? 'bg-accent text-on-accent shadow-[0_24px_50px_-28px_var(--accent)]' : 'border border-line bg-card'}`}><Check className={`w-5 h-5 shrink-0 mt-0.5 ${k === 0 ? '' : 'text-accent'}`} /><span className="font-medium">{o}</span></li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs text-muted">Sample results for a made-up project.</p>
+                </div>
+              </section>
+            </Reveal>
           </div>
-          <aside className="space-y-5">
-            <div className="rounded-2xl border border-line bg-card p-5">
+          <aside className="space-y-5 lg:sticky lg:top-24">
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-card p-5">
+              <span className="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden />
               <div className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">My role</div>
               <div className="mt-1 font-semibold">{project.role}</div>
               <div className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Year</div>
@@ -145,12 +155,19 @@ export function ProjectPage({ person, project }: { person: Person; project: Proj
               <div className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Tools</div>
               <div className="mt-2 flex flex-wrap gap-1.5">{project.stack.map(s => <span key={s} className="chip">{s}</span>)}</div>
             </div>
-            <a href={`#/${person.slug}/project/${next.slug}`} className="group block rounded-2xl border border-line bg-card p-5 hover:bg-soft">
-              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Next</div>
-              <div className="mt-1 font-display text-xl font-bold flex items-center justify-between gap-2">{next.title} <ArrowRight className="w-5 h-5 text-accent group-hover:translate-x-1 transition-transform" /></div>
-            </a>
           </aside>
         </div>
+        <a href={`#/${person.slug}/project/${next.slug}`} className="group mt-20 block relative overflow-hidden rounded-3xl border border-line">
+          <ProjectArt kind={next.art} colors={next.colors} title={next.title} className="h-56 sm:h-72 transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4 text-white">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Next project</div>
+              <div className="mt-1 font-display text-3xl sm:text-5xl font-bold">{next.title}</div>
+            </div>
+            <span className="w-14 h-14 rounded-full bg-white text-black grid place-items-center shrink-0 group-hover:rotate-[-45deg] transition-transform duration-500"><ArrowRight className="w-6 h-6" /></span>
+          </div>
+        </a>
       </article>
     </Frame>
   );
